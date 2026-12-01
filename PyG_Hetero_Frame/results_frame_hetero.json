@@ -1,0 +1,254 @@
+{
+ "notebook": "frame_hetero_complete.ipynb (저장된 출력과 같은 실행)",
+ "date": "2026-11-26",
+ "environment": {
+  "python": "3.13.18",
+  "torch": "2.14.1+cpu",
+  "torch_geometric": "2.8.1",
+  "pyg_lib/torch_scatter/torch_sparse": "없음 (Colab 의 pip install torch_geometric 과 같음)",
+  "cpu_threads": 2,
+  "notebook_wall_sec": 97.9
+ },
+ "setting": {
+  "frames": "frame_gnn4 생성기 그대로 — 400동 (rng seed 0)",
+  "split": "건물 단위 280/60/60 (torch.randperm seed 0), 시험 60동 · 지지 아닌 절점 505개",
+  "layers": 3,
+  "hidden": 32,
+  "epochs": 300,
+  "optimizer": "Adam lr 0.01",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "std": "표본 표준편차 (torch.std 기본값과 같음)"
+ },
+ "models": {
+  "MLP": "동종 (이웃 안 봄)",
+  "GCN": "동종",
+  "GAT": "동종",
+  "SAGE": "동종",
+  "SAGE-64": "동종, 은닉 64 (크기 확인)",
+  "Het2-SAGE": "HeteroData 관계 4 (column 양방향 · beam · support↔joint column), to_hetero(SAGE3, aggr='sum')",
+  "Het3-SAGE": "HeteroData 관계 5 (up · down · beam · support→joint up · joint→support down), to_hetero(SAGE3, aggr='sum')",
+  "RGCN-3": "동종 그래프 + edge_type (0 up · 1 down · 2 beam), RGCNConv(num_relations=3, aggr='mean')"
+ },
+ "displacement_r2": {
+  "MLP": {
+   "seeds": [
+    0.6252,
+    0.6537,
+    0.6407
+   ],
+   "mean": 0.6399,
+   "std": 0.0143
+  },
+  "GCN": {
+   "seeds": [
+    0.922,
+    0.9285,
+    0.9269
+   ],
+   "mean": 0.9258,
+   "std": 0.0034
+  },
+  "GAT": {
+   "seeds": [
+    0.9044,
+    0.8959,
+    0.8664
+   ],
+   "mean": 0.8889,
+   "std": 0.02
+  },
+  "SAGE": {
+   "seeds": [
+    0.943,
+    0.949,
+    0.9397
+   ],
+   "mean": 0.9439,
+   "std": 0.0047
+  },
+  "SAGE-64": {
+   "seeds": [
+    0.9395,
+    0.9498,
+    0.9463
+   ],
+   "mean": 0.9452,
+   "std": 0.0052
+  },
+  "Het2-SAGE": {
+   "seeds": [
+    0.9633,
+    0.9375,
+    0.9475
+   ],
+   "mean": 0.9494,
+   "std": 0.013
+  },
+  "Het3-SAGE": {
+   "seeds": [
+    0.9633,
+    0.9705,
+    0.9623
+   ],
+   "mean": 0.9654,
+   "std": 0.0045
+  },
+  "RGCN-3": {
+   "seeds": [
+    0.9765,
+    0.9724,
+    0.9735
+   ],
+   "mean": 0.9741,
+   "std": 0.0021
+  }
+ },
+ "drift_check_accuracy": {
+  "MLP": {
+   "seeds": [
+    0.6832,
+    0.7168,
+    0.7069
+   ],
+   "mean": 0.7023,
+   "std": 0.0173
+  },
+  "GCN": {
+   "seeds": [
+    0.8535,
+    0.8238,
+    0.8198
+   ],
+   "mean": 0.8323,
+   "std": 0.0184
+  },
+  "GAT": {
+   "seeds": [
+    0.8277,
+    0.7901,
+    0.7881
+   ],
+   "mean": 0.802,
+   "std": 0.0223
+  },
+  "SAGE": {
+   "seeds": [
+    0.8911,
+    0.9208,
+    0.9584
+   ],
+   "mean": 0.9234,
+   "std": 0.0337
+  },
+  "SAGE-64": {
+   "seeds": [
+    0.9287,
+    0.9188,
+    0.9228
+   ],
+   "mean": 0.9234,
+   "std": 0.005
+  },
+  "Het2-SAGE": {
+   "seeds": [
+    0.9366,
+    0.9228,
+    0.9109
+   ],
+   "mean": 0.9234,
+   "std": 0.0129
+  },
+  "Het3-SAGE": {
+   "seeds": [
+    0.9327,
+    0.9366,
+    0.9307
+   ],
+   "mean": 0.9333,
+   "std": 0.003
+  },
+  "RGCN-3": {
+   "seeds": [
+    0.9327,
+    0.9465,
+    0.9525
+   ],
+   "mean": 0.9439,
+   "std": 0.0102
+  }
+ },
+ "always_ok_baseline_accuracy": 0.7228,
+ "params_regression_model": {
+  "MLP": 1249,
+  "GCN": 1249,
+  "GAT": 1379,
+  "SAGE": 2433,
+  "SAGE-64": 8961,
+  "Het2-SAGE": 9348,
+  "Het3-SAGE": 11717,
+  "RGCN-3": 4801
+ },
+ "rmse_mm_by_number_of_stories_mean_of_3_seeds": {
+  "1층 건물": {
+   "절점 수": 47,
+   "평균 변위 (mm)": 3.5,
+   "RMSE SAGE": 0.85,
+   "RMSE Het2-SAGE": 1.27,
+   "RMSE Het3-SAGE": 1.3,
+   "RMSE RGCN-3": 0.46
+  },
+  "2층 건물": {
+   "절점 수": 68,
+   "평균 변위 (mm)": 7.4,
+   "RMSE SAGE": 1.3,
+   "RMSE Het2-SAGE": 2.41,
+   "RMSE Het3-SAGE": 2.53,
+   "RMSE RGCN-3": 1.08
+  },
+  "3층 건물": {
+   "절점 수": 108,
+   "평균 변위 (mm)": 14.6,
+   "RMSE SAGE": 2.49,
+   "RMSE Het2-SAGE": 3.09,
+   "RMSE Het3-SAGE": 2.56,
+   "RMSE RGCN-3": 2.02
+  },
+  "4층 건물": {
+   "절점 수": 152,
+   "평균 변위 (mm)": 21.2,
+   "RMSE SAGE": 4.26,
+   "RMSE Het2-SAGE": 4.27,
+   "RMSE Het3-SAGE": 3.5,
+   "RMSE RGCN-3": 3.55
+  },
+  "5층 건물": {
+   "절점 수": 130,
+   "평균 변위 (mm)": 49.7,
+   "RMSE SAGE": 9.39,
+   "RMSE Het2-SAGE": 8.4,
+   "RMSE Het3-SAGE": 6.89,
+   "RMSE RGCN-3": 5.91
+  }
+ },
+ "frame_gnn4_saved_outputs": {
+  "source": "PyG_FourGNN_Frame/frame_gnn4_complete.ipynb 저장 출력 (PyTorch 2.9.1 · PyG 2.7.0), 귀납 설정",
+  "displacement_r2": {
+   "MLP": "0.640 ± 0.014",
+   "Vanilla": "0.844 ± 0.007",
+   "GCN": "0.926 ± 0.002",
+   "GAT": "0.888 ± 0.017",
+   "SAGE": "0.943 ± 0.006"
+  },
+  "drift_check_accuracy": {
+   "MLP": "0.693 ± 0.012",
+   "Vanilla": "0.815 ± 0.011",
+   "GCN": "0.824 ± 0.015",
+   "GAT": "0.809 ± 0.008",
+   "SAGE": "0.927 ± 0.030"
+  }
+ }
+}
